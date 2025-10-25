@@ -1,0 +1,21 @@
+{
+    "manifest_version": 3,
+    "name": "Discord Unread Telegram Notifier",
+    "version": "1.0",
+    "description": "Notifies via Telegram when unread messages appear in specific Discord channels.",
+    "permissions": ["scripting", "activeTab", "storage"],
+    "background": {
+      "service_worker": "background.js"
+    },
+    "content_scripts": [
+      {
+        "matches": ["https://discord.com/*"],
+        "js": ["content.js"],
+        "run_at": "document_idle"
+      }
+    ],
+    "host_permissions": [
+      "https://api.telegram.org/*"
+    ]
+  }
+  
